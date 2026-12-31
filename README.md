@@ -45,7 +45,13 @@ Dataset: COVID-19 Brazil from Kaggle, about 1.5M rows, 101 MB on disk. Each test
 | AWS Glue | 7.54s | 6.27s |
 | Pandas | 11.84s | 11.11s |
 
-![Total time chart](assets/total-time.svg)
+![Transformation 1 times](assets/results-transformation-1.png)
+
+![Transformation 2 times](assets/results-transformation-2.png)
+
+![Cost per run](assets/cost-per-run.png)
+
+Charts from my MBA defense slides.
 
 Polars was up to 25x faster than Pandas and 15x faster than AWS Glue on this volume, and the cost analysis put it at roughly 18x cheaper per run than Pandas and 150x cheaper than Glue. The Pandas bottleneck was writing the CSV back, 8.47s of the 11.84s total. Glue suffered from Spark startup overhead, which only pays off at much larger volumes.
 
