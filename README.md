@@ -20,19 +20,25 @@ Every step is wrapped in a small `timeit` decorator (`src/timeit_decorator.py`) 
 
 ## Files
 
-- `src/pandas_benchmark.py`: the pandas version
-- `src/polars_benchmark.py`: the Polars version
-- `src/timeit_decorator.py`: timing decorator shared by both
+```
+src/benchmark/
+    common.py             shared constants (state mapping, file paths)
+    timing.py             timing decorator shared by both scripts
+    pandas_benchmark.py   the pandas version
+    polars_benchmark.py   the Polars version
+tests/                    unit tests for the shared pieces
+assets/                   charts from the MBA defense
+```
 
 ## How to run
 
 The CSVs are not in the repo (they were local files, `data/brazil_covid19_cities.csv` and `data/brazil_population_2019.csv`). Drop files with those names in a `data/` folder, then:
 
 ```bash
-pip install -r requirements.txt
-cd src
-python pandas_benchmark.py
-python polars_benchmark.py
+pip install -e ".[dev]"
+make run-pandas
+make run-polars
+make test
 ```
 
 ## Results
