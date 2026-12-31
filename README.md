@@ -1,5 +1,7 @@
 # Benchmark: pandas vs Polars
 
+This was my final project for the MBA in Data Engineering at UFRJ (Escola Politécnica). It got grade A.
+
 Same workload, two frameworks, timed step by step. I wrote this to answer a practical question: for the kind of transformations I do every day, how much does the framework actually matter?
 
 ## The workload
